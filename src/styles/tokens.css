@@ -1,0 +1,100 @@
+/* Freshpik design system — verbatim from the live site spec MD (freshpikonline.com) */
+:root {
+  /* === BRAND COLORS === */
+  --brand-orange: #f79834;
+  --brand-orange-hover: #e5882a;
+  --brand-green: #7fbb42;
+  --brand-red-dark: #782117;
+  --brand-slate: #41434c;
+
+  /* === BACKGROUNDS === */
+  --bg-page: #f8f8f8;
+  --bg-white: #ffffff;
+  --bg-cream: #fef2e5;
+  --bg-header-desktop: #ffffff;
+  --bg-header-mobile: #fef2e5;
+  --bg-footer: #fef2e5;
+  --bg-footer-dark: #2c231e;
+  --bg-footer-bottom: #231812;
+  --bg-card-grey: #ececec;
+  --bg-highlight: #edece9;
+  --bg-cream-alt: #f3f3ed;
+  --bg-trending: #fef1f2;
+  --bg-health: #e5ebff;
+  --bg-new-arrivals: #f9f9f9;
+
+  /* === TEXT === */
+  --text-primary: #141414;
+  --text-body: #3c3131;
+  --text-secondary: #9c9c9c;
+  --text-label: #7d7676;
+  --text-filter: #4f4f4f;
+  --text-on-dark: #ffffff;
+  --text-icon-header: #261a1a;
+
+  /* === STATUS === */
+  --color-error: #f11a00;
+  --color-error-text: #b24141;
+  --color-error-bg: #e6d5d5;
+  --color-success: #1c958f;
+  --color-success-bg: #c2dbc9;
+  --color-sale: #1c958f;
+  --color-sale-timer: #994449;
+  --color-info: #d28f51;
+
+  /* === BORDERS & DIVIDERS === */
+  --border-add-btn: #f1efef;
+  --border-notify-btn: #e6e7e8;
+  --divider: #d4d1d1;
+  --overlay: #14130e;
+
+  /* === BORDER RADIUS === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 24px;
+  --radius-pill: 60px;
+
+  /* === TYPOGRAPHY === */
+  --font-primary: "DM Sans", "Neue Montreal", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-secondary: "Montserrat", sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* === LAYOUT === */
+  --header-h-desktop: 72px;
+  --category-nav-h: 54px;
+  --mobile-nav-h: 60px;
+  --max-content-width: 1200px;
+
+  /* Aliases used by older components (kept for compatibility) */
+  --color-primary: var(--brand-orange);
+  --color-primary-shade: var(--brand-orange-hover);
+  --color-primary-tint: #fef2e5;
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: #c8c8c8;
+  --color-gray-1: var(--bg-page);
+  --color-gray-2: #f1f1f1;
+  --color-gray-3: var(--border-add-btn);
+  --color-gray-4: var(--divider);
+  --color-white: var(--bg-white);
+  --color-black: var(--text-primary);
+  --color-border: var(--border-add-btn);
+  --color-secondary: var(--brand-green);
+  --color-success: var(--color-success);
+  --color-accent-red: var(--color-error);
+  --color-accent-orange: var(--color-info);
+  --color-accent-blue: #2d48aa;
+  --color-accent-tint-blue: #e5ebff;
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 4px 18px rgba(0, 0, 0, 0.1);
+  --shadow-header: none;
+
+  --font-family: var(--font-primary);
+  --container-max: var(--max-content-width);
+  --header-height: var(--header-h-desktop);
+  --nav-height: var(--category-nav-h);
+}

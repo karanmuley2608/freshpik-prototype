@@ -1,0 +1,17 @@
+.app-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.main { flex: 1; }
+.route-fallback {
+  padding: 80px 24px;
+  text-align: center;
+  font-family: var(--font-primary);
+  color: var(--text-secondary);
+}
+@media (max-width: 900px) {
+  .main {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+}

@@ -1,0 +1,19 @@
+.wishlist { padding-top: var(--s-5); padding-bottom: var(--s-10); }
+.wishlist h1 { font-size: 26px; font-weight: 800; margin: 0 0 var(--s-5); }
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  background: var(--color-gray-1);
+  border-radius: var(--radius-md);
+}
+.emoji { font-size: 56px; color: var(--color-accent-red); }
+.empty h2 { font-size: 20px; margin: 12px 0 4px; }
+.empty p { color: var(--color-text-secondary); font-size: 13px; margin: 0; }
+.empty-cta { margin-top: 20px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-4);
+}
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }

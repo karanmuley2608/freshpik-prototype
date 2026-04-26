@@ -1,0 +1,200 @@
+.cat-page {
+  background: #ffffff;
+  min-height: 100vh;
+  font-family: var(--font-primary);
+  padding-bottom: 80px;
+}
+
+/* Page header */
+.page-head {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid #f1efef;
+}
+.page-head h1 {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #141414;
+  letter-spacing: 0.32px;
+  margin: 0;
+}
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.head-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.head-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: var(--brand-orange);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Grid wrapper — Figma: 24px outer padding, 12px column gap, 20px row gap */
+.grid {
+  padding: 16px 24px;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* L1 category card — Figma: 96×128, rounded 16px, label top, image bottom */
+.cat-card {
+  position: relative;
+  height: 128px;
+  border-radius: 16px;
+  padding: 10px 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.cat-card:hover { transform: translateY(-1px); }
+.cat-card.active {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+.cat-label {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 14px;
+  color: #141414;
+  letter-spacing: 0.22px;
+  z-index: 2;
+  position: relative;
+}
+.cat-card img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  object-fit: cover;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.06));
+}
+.cat-pointer {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #ffffff;
+  z-index: 3;
+  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.04));
+}
+
+/* L2 expansion panel — wrapped row of sub-category circles */
+.l2-panel {
+  background: #ffffff;
+  border: 1px solid #f1efef;
+  border-radius: 16px;
+  padding: 24px 12px 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+.l2-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.l2-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  padding: 8px 4px;
+}
+.l2-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #fef2e5;
+  overflow: hidden;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.l2-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.l2-label {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  color: #141414;
+  letter-spacing: 0.24px;
+}
+
+.expand-enter-active, .expand-leave-active {
+  transition: max-height 0.25s ease, opacity 0.2s ease, margin-bottom 0.25s ease;
+  overflow: hidden;
+}
+.expand-enter-from, .expand-leave-to {
+  max-height: 0;
+  opacity: 0;
+  margin-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.expand-enter-to, .expand-leave-from {
+  max-height: 600px;
+  opacity: 1;
+}
+
+/* Desktop fallback — center the mobile artboard with a constrained width */
+@media (min-width: 700px) {
+  .cat-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-bottom: 32px;
+  }
+}
+@media (min-width: 1100px) {
+  .cat-page {
+    max-width: 480px;
+    box-shadow: 0 4px 32px rgba(0, 0, 0, 0.08);
+  }
+}

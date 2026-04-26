@@ -1,0 +1,717 @@
+/* === Layout: Mobile (Figma 18673-163387) is 360px wide; Desktop (18673-162189) is 1440px wide
+   with 1184px content area. We center on bigger screens. === */
+.home {
+  background: var(--bg-white);
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+  font-family: var(--font-primary);
+}
+
+/* === Sections === */
+.section {
+  padding: 0 24px;
+  margin-bottom: 24px;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.title {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #141414;
+  letter-spacing: 0.32px;
+  margin: 0;
+}
+.view-all {
+  color: var(--brand-orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24px;
+  white-space: nowrap;
+}
+
+/* === Hero slider === */
+.hero {
+  margin: 16px 0 24px;
+  position: relative;
+}
+.hero-rail {
+  display: flex;
+  gap: 16px;
+  padding: 0 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 24px;
+}
+.hero-rail::-webkit-scrollbar { display: none; }
+.hero-slide {
+  flex: 0 0 312px;
+  height: 146px;
+  border-radius: 16px;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+}
+.hero-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0 73px, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+}
+.hero-text-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  color: #fff;
+  text-align: center;
+}
+.hero-text-overlay h2 {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 25px;
+  letter-spacing: 0.36px;
+  margin: 0 0 6px;
+}
+.hero-text-overlay p {
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  margin: 0;
+  max-width: 241px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hero-text-card {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  max-width: 60%;
+  background: transparent;
+  padding: 0;
+}
+.hero-text-card h2 {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 26px;
+  margin: 0 0 4px;
+  color: #4a5d23;
+  letter-spacing: -0.3px;
+}
+.hero-text-card p {
+  font-size: 12px;
+  color: #3c3131;
+  margin: 0 0 8px;
+  line-height: 16px;
+}
+.hero-cta { display: none; }
+
+.hero-arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  z-index: 5;
+  align-items: center;
+  justify-content: center;
+}
+.hero-arrow.left { left: 24px; }
+.hero-arrow.right { right: 24px; }
+
+/* Dot indicators */
+.dot-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+.dot-row.small { margin-top: 8px; }
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e6e7e8;
+  display: inline-block;
+}
+.dot.active {
+  background: var(--brand-orange);
+  width: 16px;
+  border-radius: 3px;
+}
+
+/* === Shop By Category — 96px circles, 3-col on mobile === */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 12px;
+  row-gap: 16px;
+}
+.cat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.cat-circle {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #f9f9f9;
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cat-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: drop-shadow(0 9px 22px rgba(0, 0, 0, 0.17));
+}
+.cat-name {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  color: #141414;
+  letter-spacing: 0.24px;
+  text-align: center;
+}
+
+/* === New Arrivals === */
+.na-rail-wrap { position: relative; }
+.na-rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.na-rail::-webkit-scrollbar { display: none; }
+.na-card {
+  flex: 0 0 150px;
+  height: 150px;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.na-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.na-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(249, 249, 249, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
+}
+.na-label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  text-align: center;
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  color: #fff;
+  letter-spacing: 0.24px;
+}
+
+/* === Healthy banner === */
+.hb-banner {
+  display: flex;
+  background: linear-gradient(90deg, #f1ece1 0%, #e8e0c5 100%);
+  border-radius: 16px;
+  overflow: hidden;
+  align-items: center;
+  min-height: 130px;
+}
+.hb-text {
+  flex: 1;
+  padding: 16px 18px;
+}
+.hb-text h3 {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 22px;
+  color: #4a5d23;
+  margin: 0 0 6px;
+}
+.hb-text p {
+  font-size: 11px;
+  color: #3c3131;
+  margin: 0;
+  line-height: 14px;
+}
+.hb-img {
+  flex: 0 0 130px;
+  height: 130px;
+}
+.hb-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* === Bands === */
+.band {
+  background: var(--bg-trending);
+  padding: 16px 0;
+  margin-bottom: 24px;
+}
+.band-inner { padding: 0 24px; }
+.band-head { margin-bottom: 12px; }
+.title-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.title-copy .title { font-size: 16px; }
+.title-copy .sub {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: #969799;
+  letter-spacing: 0.28px;
+  margin: 0;
+}
+
+.prod-rail-wrap { position: relative; }
+.prod-rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.prod-rail::-webkit-scrollbar { display: none; }
+.rail-item {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Specials */
+.specials-rail-wrap { position: relative; }
+.specials-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-top: 12px;
+}
+.specials-rail::-webkit-scrollbar { display: none; }
+.special-card {
+  flex: 0 0 234px;
+  height: 218px;
+  border-radius: 12px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.special-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.special-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent 60%);
+}
+.special-text {
+  position: relative;
+  z-index: 2;
+  padding: 16px;
+}
+.special-title {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  margin-bottom: 6px;
+}
+.special-divider {
+  width: 32px;
+  height: 2px;
+  margin-bottom: 8px;
+}
+.special-text p {
+  font-size: 12px;
+  margin: 0 0 10px;
+  line-height: 14px;
+}
+.explore {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Lavender band */
+.band.lavender { background: var(--bg-health); }
+.lavender-inner {
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lavender-title { flex: 0 0 110px; }
+.lavender-title h3 {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #141414;
+  margin: 0 0 4px;
+  letter-spacing: 0.48px;
+}
+.lavender-title p {
+  font-size: 14px;
+  font-weight: 500;
+  color: #969799;
+  margin: 0;
+  line-height: 20px;
+  letter-spacing: 0.28px;
+}
+.lavender-rail-wrap { flex: 1; min-width: 0; position: relative; }
+.lavender-rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.lavender-rail::-webkit-scrollbar { display: none; }
+
+/* Get Groomed */
+.gg-rail-wrap { position: relative; }
+.gg-rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-top: 12px;
+}
+.gg-rail::-webkit-scrollbar { display: none; }
+.gg-card {
+  flex: 0 0 127px;
+  height: 172px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.gg-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.7) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+}
+.gg-stamp {
+  background: rgba(255, 255, 255, 0.85);
+  color: #141414;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 50px;
+  align-self: flex-start;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.gg-label {
+  color: #fff;
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+/* Featured Brands */
+.featured-brands { margin-bottom: 32px; }
+.brand-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.brand-card {
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 140px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.brand-stamp {
+  background: rgba(255, 255, 255, 0.85);
+  color: #141414;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 50px;
+  align-self: flex-start;
+}
+.brand-tagline {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  position: relative;
+  z-index: 2;
+  max-width: 70%;
+}
+.brand-card img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 60%;
+  height: 60%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Wellbeing */
+.wellbeing { margin-bottom: 32px; }
+.wb-card {
+  background: #fef2e5;
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+.wb-text h3 {
+  font-family: "Neue Montreal", var(--font-primary);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+  color: #141414;
+  margin: 0 0 6px;
+  letter-spacing: 0.36px;
+}
+.wb-text p {
+  font-size: 13px;
+  color: #3c3131;
+  margin: 0;
+  line-height: 18px;
+}
+.wb-apps {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.store-btn img { height: 40px; width: auto; }
+
+.desktop-only { display: none; }
+.rail-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  z-index: 5;
+  color: #141414;
+}
+.rail-arrow.left { left: -8px; }
+.rail-arrow.right { right: -8px; }
+
+/* =================================================================
+   DESKTOP — Figma 18673-162189 (1440px frame, 1184px content area)
+   ================================================================= */
+@media (min-width: 900px) {
+  .home {
+    max-width: 1440px;
+    padding: 24px 0 32px;
+  }
+  .section {
+    padding: 0 128px;
+    margin-bottom: 56px;
+  }
+  .section-head { margin-bottom: 24px; }
+  .title { font-size: 24px; line-height: 32px; letter-spacing: 0.48px; }
+  .view-all { font-size: 14px; }
+  .desktop-only { display: inline-flex; }
+
+  /* Hero — 1184px wide cards with peek of 1368px next */
+  .hero { margin: 0 0 56px; }
+  .hero-rail {
+    padding: 0 128px;
+    scroll-padding-left: 128px;
+    gap: 24px;
+  }
+  .hero-slide { flex: 0 0 1184px; height: 400px; border-radius: 16px; }
+  .hero-arrow { display: inline-flex; }
+  .hero-arrow.left { left: 32px; }
+  .hero-arrow.right { right: 32px; }
+  .hero-text-card {
+    top: 80px;
+    left: 80px;
+    max-width: 480px;
+  }
+  .hero-text-card h2 {
+    font-size: 64px;
+    line-height: 64px;
+    margin-bottom: 12px;
+  }
+  .hero-text-card p { font-size: 16px; line-height: 24px; }
+  .hero-text-overlay h2 { font-size: 48px; line-height: 54px; max-width: 784px; }
+  .hero-text-overlay p { font-size: 16px; line-height: 24px; max-width: 784px; }
+  .dot-row { margin-top: 24px; gap: 12px; }
+  .dot { width: 12px; height: 12px; }
+  .dot.active { width: 12px; border-radius: 50%; }
+
+  /* Shop By Category — 6 cols × 2 rows, 184×184 circles */
+  .cat-grid {
+    grid-template-columns: repeat(6, 1fr);
+    column-gap: 16px;
+    row-gap: 32px;
+  }
+  .cat-circle {
+    width: 184px;
+    height: 184px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .cat-circle img { border-radius: 50%; }
+  .cat-name { font-size: 16px; line-height: 24px; font-weight: 500; }
+
+  /* New Arrivals — 6 cards × 184×184 */
+  .na-rail { gap: 16px; padding-bottom: 4px; }
+  .na-card { flex: 0 0 184px; height: 184px; border-radius: 24px; }
+  .na-label { font-size: 14px; }
+
+  /* Healthy and Baked Snacks Banner */
+  .hb-banner { min-height: 320px; border-radius: 24px; }
+  .hb-text { padding: 56px 64px; flex: 0 0 50%; }
+  .hb-text h3 { font-size: 32px; line-height: 40px; margin-bottom: 12px; }
+  .hb-text p { font-size: 16px; line-height: 22px; }
+  .hb-img { flex: 1; height: 320px; }
+
+  /* Trending Products band — full-width 1440 */
+  .band.trending { padding: 24px 0; }
+  .band-inner { padding: 0 128px; }
+  .band-head { margin-bottom: 24px; }
+  .title-copy .title { font-size: 24px; }
+  .title-copy .sub { font-size: 14px; }
+  .rail-item { width: 208px; }
+
+  /* Freshpik Specials — 2 cards × 584×544 */
+  .specials-rail { gap: 16px; }
+  .special-card { flex: 0 0 584px; height: 544px; border-radius: 16px; }
+  .special-text { padding: 40px; }
+  .special-title { font-size: 48px; line-height: 56px; margin-bottom: 12px; }
+  .special-divider { width: 60px; height: 4px; margin-bottom: 16px; }
+  .special-text p { font-size: 18px; line-height: 24px; margin-bottom: 24px; }
+  .explore { font-size: 18px; }
+
+  /* Trending Products 2 — title left fixed 280, products right */
+  .band.lavender { padding: 24px 0; }
+  .lavender-inner { padding: 32px 128px; gap: 32px; }
+  .lavender-title { flex: 0 0 280px; }
+  .lavender-title h3 { font-size: 24px; line-height: 32px; }
+  .lavender-title p { font-size: 14px; }
+
+  /* Get Groomed — 3 cards × 384×542 */
+  .gg-rail { gap: 16px; }
+  .gg-card { flex: 0 0 384px; height: 542px; border-radius: 16px; }
+  .gg-overlay { padding: 24px; }
+  .gg-stamp { font-size: 12px; padding: 6px 14px; }
+  .gg-label { font-size: 28px; line-height: 32px; }
+
+  /* Featured Brands — 4 cols */
+  .brand-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .brand-card { padding: 24px; min-height: 220px; border-radius: 16px; }
+  .brand-stamp { font-size: 14px; padding: 6px 14px; }
+  .brand-tagline { font-size: 22px; line-height: 26px; }
+
+  /* Wellbeing */
+  .wb-card {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 32px 48px;
+    text-align: left;
+  }
+  .wb-text h3 { font-size: 24px; line-height: 32px; }
+  .wb-text p { font-size: 14px; }
+  .store-btn img { height: 50px; }
+
+  /* Rail arrows desktop positioning */
+  .rail-arrow.left { left: -25px; }
+  .rail-arrow.right { right: -25px; }
+}
+@media (min-width: 1200px) {
+  .section { padding: 0 128px; }
+  .hero-rail { padding: 0 128px; scroll-padding-left: 128px; }
+}
+@media (max-width: 1100px) and (min-width: 900px) {
+  .section { padding: 0 32px; margin-bottom: 40px; }
+  .hero-rail { padding: 0 32px; scroll-padding-left: 32px; }
+  .lavender-inner { padding: 24px 32px; }
+  .band-inner { padding: 0 32px; }
+  .hero-slide { flex: 0 0 calc(100vw - 64px); height: 320px; }
+  .cat-grid { grid-template-columns: repeat(6, 1fr); }
+  .cat-circle { width: 140px; height: 140px; }
+  .special-card { flex: 0 0 calc(50% - 8px); height: 420px; }
+  .gg-card { flex: 0 0 calc(33.33% - 11px); height: 440px; }
+  .gg-label { font-size: 22px; }
+  .hero-text-card h2 { font-size: 44px; line-height: 48px; }
+}
